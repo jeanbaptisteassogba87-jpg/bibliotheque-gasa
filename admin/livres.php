@@ -1,5 +1,7 @@
 <?php
 require_once '../includes/auth.php';
+$flash = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
 
 $q = trim($_GET['q'] ?? '');
 
@@ -43,6 +45,10 @@ $page_active = 'livres';
                 </a>
             </div>
         </div>
+
+        <?php if ($flash): ?>
+            <div class="alert alert-<?= $flash['type'] ?>"><?= htmlspecialchars($flash['msg']) ?></div>
+        <?php endif; ?>
 
         <div class="panel">
             <div class="panel-head">
